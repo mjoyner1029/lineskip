@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "LineSkip",
+    "slug": "lineskip",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "lineskip",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1A1A2E"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.lineskip.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "LineSkip needs your location to find nearby jobs and verify check-ins.",
+        "NSLocationAlwaysUsageDescription": "LineSkip uses background location to track active jobs.",
+        "NSCameraUsageDescription": "LineSkip needs camera access for photo proof of line position.",
+        "NSPhotoLibraryUsageDescription": "LineSkip needs photo library access for uploading proof photos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1A1A2E"
+      },
+      "package": "com.lineskip.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-location",
+      "expo-camera",
+      "expo-image-picker",
+      "expo-notifications",
+      "expo-secure-store",
+      "expo-asset"
+    ]
+  }
+}

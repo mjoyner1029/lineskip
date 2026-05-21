@@ -1,0 +1,645 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.2, pytest-8.4.0, pluggy-1.5.0 -- /opt/miniconda3/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/mjoyner/lineskip/lineskip-backend
+configfile: pytest.ini
+plugins: anyio-4.9.0, Faker-40.13.0, cov-6.2.1, langsmith-0.4.33
+collecting ... collected 207 items
+
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_customer_success FAILED [  0%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_worker_success FAILED [  0%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_missing_fields PASSED [  1%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_invalid_email PASSED [  1%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_duplicate_email PASSED [  2%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_no_body FAILED [  2%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_success FAILED [  3%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_case_insensitive_email FAILED [  3%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_invalid_email PASSED [  4%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_invalid_password PASSED [  4%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_missing_fields PASSED [  5%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_no_body FAILED [  5%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_get_me_success FAILED [  6%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_get_me_no_token PASSED [  6%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_get_me_invalid_token PASSED [  7%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_logout_success PASSED [  7%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_logout_no_token PASSED [  8%]
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_and_login_flow FAILED [  8%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_estimate_price FAILED [  9%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_create_job_success ERROR [  9%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_create_job_missing_required_fields ERROR [ 10%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_create_job_no_token PASSED [ 10%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_nearby_jobs FAILED [ 11%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_nearby_jobs_missing_params PASSED [ 11%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_job_by_id FAILED [ 12%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_job_not_found PASSED [ 12%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_accept_job_success ERROR [ 13%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_accept_job_already_accepted PASSED [ 13%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_by_customer FAILED [ 14%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_by_worker PASSED [ 14%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_unauthorized PASSED [ 14%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_mark_handoff_ready ERROR [ 15%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_confirm_complete ERROR [ 15%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_job_lifecycle_flow ERROR [ 16%]
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_estimate_no_auth_required PASSED [ 16%]
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_checkin_success ERROR [ 17%]
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_checkin_too_far PASSED [ 17%]
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_location_update PASSED [ 18%]
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_status_update ERROR [ 18%]
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_get_updates ERROR [ 19%]
+tests/integration/routes/test_other_routes.py::TestPaymentsRoutes::test_get_payment_history ERROR [ 19%]
+tests/integration/routes/test_other_routes.py::TestPaymentsRoutes::test_add_tip ERROR [ 20%]
+tests/integration/routes/test_other_routes.py::TestRatingsRoutes::test_submit_rating FAILED [ 20%]
+tests/integration/routes/test_other_routes.py::TestRatingsRoutes::test_rating_invalid_job_status PASSED [ 21%]
+tests/integration/routes/test_other_routes.py::TestRatingsRoutes::test_rating_out_of_range PASSED [ 21%]
+tests/integration/routes/test_other_routes.py::TestWorkerRoutes::test_set_availability PASSED [ 22%]
+tests/integration/routes/test_other_routes.py::TestWorkerRoutes::test_update_location PASSED [ 22%]
+tests/integration/routes/test_other_routes.py::TestWorkerRoutes::test_get_earnings PASSED [ 23%]
+tests/unit/models/test_job.py::TestJobModel::test_create_job PASSED      [ 23%]
+tests/unit/models/test_job.py::TestJobModel::test_job_factory PASSED     [ 24%]
+tests/unit/models/test_job.py::TestJobModel::test_open_job_factory PASSED [ 24%]
+tests/unit/models/test_job.py::TestJobModel::test_accepted_job_factory PASSED [ 25%]
+tests/unit/models/test_job.py::TestJobModel::test_completed_job_factory PASSED [ 25%]
+tests/unit/models/test_job.py::TestJobModel::test_job_status_constants PASSED [ 26%]
+tests/unit/models/test_job.py::TestJobModel::test_line_type_constants PASSED [ 26%]
+tests/unit/models/test_job.py::TestJobModel::test_job_to_dict PASSED     [ 27%]
+tests/unit/models/test_job.py::TestJobModel::test_job_with_worker PASSED [ 27%]
+tests/unit/models/test_job.py::TestJobModel::test_job_pricing_fields PASSED [ 28%]
+tests/unit/models/test_job.py::TestJobModel::test_job_timestamps PASSED  [ 28%]
+tests/unit/models/test_job.py::TestJobModel::test_job_geolocation PASSED [ 28%]
+tests/unit/models/test_job.py::TestJobModel::test_job_lifecycle_open_to_accepted PASSED [ 29%]
+tests/unit/models/test_job.py::TestJobModel::test_job_lifecycle_accepted_to_completed PASSED [ 29%]
+tests/unit/models/test_job.py::TestJobModel::test_job_cancellation PASSED [ 30%]
+tests/unit/models/test_job.py::TestJobModel::test_job_relationships PASSED [ 30%]
+tests/unit/models/test_job.py::TestJobModel::test_job_optional_fields PASSED [ 31%]
+tests/unit/models/test_job.py::TestJobModel::test_job_estimated_wait_minutes PASSED [ 31%]
+tests/unit/models/test_job.py::TestJobModel::test_job_line_types PASSED  [ 32%]
+tests/unit/models/test_payment.py::TestPaymentModel::test_create_payment PASSED [ 32%]
+tests/unit/models/test_payment.py::TestPaymentModel::test_payment_factory PASSED [ 33%]
+tests/unit/models/test_payment.py::TestPaymentModel::test_payment_statuses PASSED [ 33%]
+tests/unit/models/test_payment.py::TestPaymentModel::test_payment_with_tip PASSED [ 34%]
+tests/unit/models/test_payment.py::TestPaymentModel::test_payment_timestamps PASSED [ 34%]
+tests/unit/models/test_payment.py::TestPaymentModel::test_payment_stripe_fields PASSED [ 35%]
+tests/unit/models/test_rating.py::TestRatingModel::test_create_rating PASSED [ 35%]
+tests/unit/models/test_rating.py::TestRatingModel::test_rating_factory PASSED [ 36%]
+tests/unit/models/test_rating.py::TestRatingModel::test_rating_range PASSED [ 36%]
+tests/unit/models/test_rating.py::TestRatingModel::test_rating_with_comment PASSED [ 37%]
+tests/unit/models/test_rating.py::TestRatingModel::test_rating_without_comment PASSED [ 37%]
+tests/unit/models/test_user.py::TestUserModel::test_create_user PASSED   [ 38%]
+tests/unit/models/test_user.py::TestUserModel::test_user_factory PASSED  [ 38%]
+tests/unit/models/test_user.py::TestUserModel::test_customer_factory PASSED [ 39%]
+tests/unit/models/test_user.py::TestUserModel::test_worker_factory PASSED [ 39%]
+tests/unit/models/test_user.py::TestUserModel::test_set_password PASSED  [ 40%]
+tests/unit/models/test_user.py::TestUserModel::test_check_password_correct PASSED [ 40%]
+tests/unit/models/test_user.py::TestUserModel::test_check_password_incorrect PASSED [ 41%]
+tests/unit/models/test_user.py::TestUserModel::test_unique_email PASSED  [ 41%]
+tests/unit/models/test_user.py::TestUserModel::test_unique_phone PASSED  [ 42%]
+tests/unit/models/test_user.py::TestUserModel::test_to_dict PASSED       [ 42%]
+tests/unit/models/test_user.py::TestUserModel::test_to_public_dict PASSED [ 42%]
+tests/unit/models/test_user.py::TestUserModel::test_user_role_customer PASSED [ 43%]
+tests/unit/models/test_user.py::TestUserModel::test_user_role_worker PASSED [ 43%]
+tests/unit/models/test_user.py::TestUserModel::test_user_role_both PASSED [ 44%]
+tests/unit/models/test_user.py::TestUserModel::test_inactive_user PASSED [ 44%]
+tests/unit/models/test_user.py::TestUserModel::test_user_with_rating PASSED [ 45%]
+tests/unit/models/test_user.py::TestUserModel::test_user_profile_photo PASSED [ 45%]
+tests/unit/models/test_user.py::TestUserModel::test_user_timestamps PASSED [ 46%]
+tests/unit/models/test_user.py::TestUserModel::test_user_relationships PASSED [ 46%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_create_worker_profile PASSED [ 47%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_factory PASSED [ 47%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_location PASSED [ 48%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_availability PASSED [ 48%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_verification PASSED [ 49%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_payout_account PASSED [ 49%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_last_location_at PASSED [ 50%]
+tests/unit/models/test_worker_profile.py::TestWorkerProfileModel::test_worker_profile_timestamps PASSED [ 50%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_customer_success PASSED [ 51%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_worker_success PASSED [ 51%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_both_role_success PASSED [ 52%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_missing_fields PASSED [ 52%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_invalid_email PASSED [ 53%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_invalid_phone PASSED [ 53%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_weak_password PASSED [ 54%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_invalid_role PASSED [ 54%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_duplicate_email PASSED [ 55%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_duplicate_phone PASSED [ 55%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_register_email_case_insensitive PASSED [ 56%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_success PASSED [ 56%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_case_insensitive_email PASSED [ 57%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_missing_email PASSED [ 57%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_missing_password PASSED [ 57%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_invalid_email PASSED [ 58%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_invalid_password PASSED [ 58%]
+tests/unit/services/test_auth_service.py::TestAuthService::test_login_inactive_user PASSED [ 59%]
+tests/unit/services/test_job_service.py::TestJobService::test_create_job_success PASSED [ 59%]
+tests/unit/services/test_job_service.py::TestJobService::test_create_job_pricing_calculated PASSED [ 60%]
+tests/unit/services/test_job_service.py::TestJobService::test_get_nearby_jobs PASSED [ 60%]
+tests/unit/services/test_job_service.py::TestJobService::test_get_nearby_jobs_sorted_by_distance PASSED [ 61%]
+tests/unit/services/test_job_service.py::TestJobService::test_get_nearby_jobs_only_open_status PASSED [ 61%]
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_success PASSED [ 62%]
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_not_found PASSED [ 62%]
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_already_accepted PASSED [ 63%]
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_worker_without_profile PASSED [ 63%]
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_by_customer PASSED [ 64%]
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_by_worker PASSED [ 64%]
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_not_found PASSED [ 65%]
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_unauthorized PASSED [ 65%]
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_already_completed_job PASSED [ 66%]
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_success PASSED [ 66%]
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_not_found PASSED [ 67%]
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_unauthorized PASSED [ 67%]
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_wrong_status PASSED [ 68%]
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_success PASSED [ 68%]
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_not_found PASSED [ 69%]
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_unauthorized PASSED [ 69%]
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_wrong_status PASSED [ 70%]
+tests/unit/services/test_job_service.py::TestJobService::test_get_user_jobs_as_customer PASSED [ 70%]
+tests/unit/services/test_job_service.py::TestJobService::test_get_user_jobs_as_worker PASSED [ 71%]
+tests/unit/services/test_job_service.py::TestJobService::test_get_user_jobs_with_status_filter PASSED [ 71%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_estimate_basic_dmv_job PASSED [ 71%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_estimate_restaurant_job PASSED [ 72%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_estimate_event_job PASSED [ 72%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_wait_time_surcharge_15_min PASSED [ 73%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_wait_time_surcharge_45_min PASSED [ 73%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_wait_time_surcharge_long_wait PASSED [ 74%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_distance_bonus_close PASSED [ 74%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_distance_bonus_medium PASSED [ 75%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_distance_bonus_far PASSED [ 75%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_priority_boost PASSED [ 76%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_time_of_day_rush_hour PASSED [ 76%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_time_of_day_late_night PASSED [ 77%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_weekend_multiplier PASSED [ 77%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_minimum_payout_floor PASSED [ 78%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_maximum_payout_ceiling PASSED [ 78%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_platform_fee_calculation PASSED [ 79%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_platform_fee_minimum PASSED [ 79%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_platform_fee_maximum PASSED [ 80%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_breakdown_included PASSED [ 80%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_real_time_pricing PASSED [ 81%]
+tests/unit/services/test_pricing_service.py::TestPricingService::test_all_line_types_have_pricing PASSED [ 81%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_same_location PASSED [ 82%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_known_distance PASSED [ 82%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_short_distance PASSED [ 83%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_medium_distance PASSED [ 83%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_long_distance PASSED [ 84%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_across_date_line PASSED [ 84%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_equator PASSED [ 85%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_distance_pole_to_pole PASSED [ 85%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_inside PASSED [ 85%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_outside PASSED [ 86%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_exact_boundary PASSED [ 86%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_same_location PASSED [ 87%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_typical_checkin PASSED [ 87%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_nearby_jobs PASSED [ 88%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_haversine_returns_float PASSED [ 88%]
+tests/unit/utils/test_geo.py::TestGeoUtils::test_is_within_radius_returns_bool PASSED [ 89%]
+tests/unit/utils/test_responses.py::TestResponses::test_success_response_with_data FAILED [ 89%]
+tests/unit/utils/test_responses.py::TestResponses::test_success_response_with_message PASSED [ 90%]
+tests/unit/utils/test_responses.py::TestResponses::test_success_response_with_data_and_message FAILED [ 90%]
+tests/unit/utils/test_responses.py::TestResponses::test_error_response_default FAILED [ 91%]
+tests/unit/utils/test_responses.py::TestResponses::test_error_response_custom_status FAILED [ 91%]
+tests/unit/utils/test_responses.py::TestResponses::test_error_response_unauthorized PASSED [ 92%]
+tests/unit/utils/test_responses.py::TestResponses::test_created_response FAILED [ 92%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_email_valid PASSED [ 93%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_email_invalid PASSED [ 93%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_phone_valid PASSED [ 94%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_phone_invalid PASSED [ 94%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_phone_minimum_length PASSED [ 95%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_password_valid PASSED [ 95%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_password_too_short PASSED [ 96%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_password_minimum_length PASSED [ 96%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_rating_valid PASSED [ 97%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_rating_invalid_value PASSED [ 97%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_rating_wrong_type PASSED [ 98%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_coordinates_valid PASSED [ 98%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_coordinates_invalid_latitude PASSED [ 99%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_coordinates_invalid_longitude PASSED [ 99%]
+tests/unit/utils/test_validators.py::TestValidators::test_validate_coordinates_both_invalid PASSED [100%]
+ERROR: Coverage failure: total of 72.88 is less than fail-under=90.00
+
+
+==================================== ERRORS ====================================
+___________ ERROR at setup of TestJobsRoutes.test_create_job_success ___________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_jobs_routes.py, line 31
+      def test_create_job_success(self, client, db, auth_headers, sample_job_data, mock_notifications, mock_stripe):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 354
+  @pytest.fixture
+  def mock_notifications(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:354
+___ ERROR at setup of TestJobsRoutes.test_create_job_missing_required_fields ___
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_jobs_routes.py, line 46
+      def test_create_job_missing_required_fields(self, client, db, auth_headers, mock_notifications):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 354
+  @pytest.fixture
+  def mock_notifications(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:354
+___________ ERROR at setup of TestJobsRoutes.test_accept_job_success ___________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_jobs_routes.py, line 101
+      def test_accept_job_success(self, client, db, worker_auth_headers, open_job, mock_notifications):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 354
+  @pytest.fixture
+  def mock_notifications(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:354
+___________ ERROR at setup of TestJobsRoutes.test_mark_handoff_ready ___________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_jobs_routes.py, line 151
+      def test_mark_handoff_ready(self, client, db, worker_auth_headers, accepted_job, mock_notifications):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 354
+  @pytest.fixture
+  def mock_notifications(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:354
+____________ ERROR at setup of TestJobsRoutes.test_confirm_complete ____________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_jobs_routes.py, line 166
+      def test_confirm_complete(self, client, db, auth_headers, accepted_job, mock_notifications, mock_stripe):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 354
+  @pytest.fixture
+  def mock_notifications(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:354
+___________ ERROR at setup of TestJobsRoutes.test_job_lifecycle_flow ___________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_jobs_routes.py, line 181
+      def test_job_lifecycle_flow(self, client, db, auth_headers, worker_auth_headers, sample_job_data, mock_notifications, mock_stripe):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 354
+  @pytest.fixture
+  def mock_notifications(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:354
+__________ ERROR at setup of TestTrackingRoutes.test_checkin_success ___________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_other_routes.py, line 11
+      def test_checkin_success(self, client, db, worker_auth_headers, accepted_job, worker_user, mock_s3):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 343
+  @pytest.fixture
+  def mock_s3(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:343
+___________ ERROR at setup of TestTrackingRoutes.test_status_update ____________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_other_routes.py, line 54
+      def test_status_update(self, client, db, worker_auth_headers, accepted_job, mock_socketio):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 363
+  @pytest.fixture
+  def mock_socketio(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:363
+____________ ERROR at setup of TestTrackingRoutes.test_get_updates _____________
+tests/conftest.py:306: in job_update
+    update = JobUpdate(
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/orm/state.py:571: in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:224: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/orm/state.py:569: in _initialize_instance
+    manager.original_init(*mixed[1:], **kwargs)
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/orm/decl_base.py:2179: in _declarative_constructor
+    raise TypeError(
+E   TypeError: 'message' is an invalid keyword argument for JobUpdate
+________ ERROR at setup of TestPaymentsRoutes.test_get_payment_history _________
+tests/conftest.py:272: in payment
+    payment = Payment(
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/orm/state.py:571: in _initialize_instance
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/util/langhelpers.py:224: in __exit__
+    raise exc_value.with_traceback(exc_tb)
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/orm/state.py:569: in _initialize_instance
+    manager.original_init(*mixed[1:], **kwargs)
+/opt/miniconda3/lib/python3.13/site-packages/sqlalchemy/orm/decl_base.py:2179: in _declarative_constructor
+    raise TypeError(
+E   TypeError: 'amount_cents' is an invalid keyword argument for Payment
+______________ ERROR at setup of TestPaymentsRoutes.test_add_tip _______________
+file /Users/mjoyner/lineskip/lineskip-backend/tests/integration/routes/test_other_routes.py, line 92
+      def test_add_tip(self, client, db, auth_headers, completed_job, mock_stripe):
+file /Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py, line 320
+  @pytest.fixture
+  def mock_stripe(mocker):
+E       fixture 'mocker' not found
+>       available fixtures: _session_faker, accepted_job, admin_token, admin_user, anyio_backend, anyio_backend_name, anyio_backend_options, app, auth_headers, both_token, both_user, cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, client, completed_job, cov, create_job_helper, create_user_helper, customer_token, customer_user, db, doctest_namespace, faker, free_tcp_port, free_tcp_port_factory, free_udp_port, free_udp_port_factory, job_update, mock_notifications, mock_s3, mock_socketio, mock_stripe, monkeypatch, no_cover, open_job, payment, pytestconfig, rating, record_property, record_testsuite_property, record_xml_attribute, recwarn, sample_job_data, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, worker_auth_headers, worker_token, worker_user
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/mjoyner/lineskip/lineskip-backend/tests/conftest.py:320
+=================================== FAILURES ===================================
+________________ TestAuthRoutes.test_register_customer_success _________________
+tests/integration/routes/test_auth_routes.py:28: in test_register_customer_success
+    assert "token" in data
+E   AssertionError: assert 'token' in {'data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NjI5MTIyOSwianRpIjoiNjNjZjIyNDAtNzRmMi00MTY5LTlkZjAtYzFhMTk5MjNhNmU5IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzYyOTEyMjksImNzcmYiOiI0YWEzYjZmZC0yNDNhLTRlYTktODdmZi1mOGE5Y2U1YjhiNDIiLCJleHAiOjE3NzYzNzc2Mjl9.wGh_b8opwt4IgQBL9K98L9UyLSZCy1BtXkWCxxQJn_E', 'user': {'created_at': '2026-04-15T22:13:49.326159', 'email': 'john@test.com', 'full_name': 'John Customer', 'id': 1, 'is_active': True, 'phone': '+15551234567', 'profile_photo_url': None, 'rating_avg': 0.0, 'rating_count': 0, 'role': 'customer'}}, 'message': 'Created', 'success': True}
+_________________ TestAuthRoutes.test_register_worker_success __________________
+tests/integration/routes/test_auth_routes.py:48: in test_register_worker_success
+    assert data["user"]["role"] == "worker"
+           ^^^^^^^^^^^^
+E   KeyError: 'user'
+_____________________ TestAuthRoutes.test_register_no_body _____________________
+tests/integration/routes/test_auth_routes.py:101: in test_register_no_body
+    assert response.status_code == 400
+E   assert 415 == 400
+E    +  where 415 = <WrapperTestResponse streamed [415 UNSUPPORTED MEDIA TYPE]>.status_code
+______________________ TestAuthRoutes.test_login_success _______________________
+tests/integration/routes/test_auth_routes.py:113: in test_login_success
+    assert response.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <WrapperTestResponse streamed [401 UNAUTHORIZED]>.status_code
+_______________ TestAuthRoutes.test_login_case_insensitive_email _______________
+tests/integration/routes/test_auth_routes.py:129: in test_login_case_insensitive_email
+    assert response.status_code == 200
+E   assert 401 == 200
+E    +  where 401 = <WrapperTestResponse streamed [401 UNAUTHORIZED]>.status_code
+______________________ TestAuthRoutes.test_login_no_body _______________________
+tests/integration/routes/test_auth_routes.py:168: in test_login_no_body
+    assert response.status_code == 400
+E   assert 415 == 400
+E    +  where 415 = <WrapperTestResponse streamed [415 UNSUPPORTED MEDIA TYPE]>.status_code
+______________________ TestAuthRoutes.test_get_me_success ______________________
+tests/integration/routes/test_auth_routes.py:176: in test_get_me_success
+    assert data["id"] == customer_user.id
+           ^^^^^^^^^^
+E   KeyError: 'id'
+_________________ TestAuthRoutes.test_register_and_login_flow __________________
+tests/integration/routes/test_auth_routes.py:223: in test_register_and_login_flow
+    register_token = register_data["token"]
+                     ^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'token'
+______________________ TestJobsRoutes.test_estimate_price ______________________
+tests/integration/routes/test_jobs_routes.py:26: in test_estimate_price
+    assert "worker_payout_cents" in data
+E   AssertionError: assert 'worker_payout_cents' in {'data': {'breakdown': [{'cents': 2500, 'label': 'Base rate (Dmv)'}, {'cents': 1000, 'label': 'Wait time (~45 min)'}, {'cents': 500, 'label': 'Travel distance'}, {'cents': 2000, 'label': 'Late night pricing'}], 'distance_bonus_cents': 500, 'is_priority': False, 'platform_fee_cents': 900, 'time_of_day_label': 'Late night', 'time_of_day_multiplier': 1.5, 'total_cents': 6900, 'worker_payout_cents': 6000}, 'message': 'Success', 'success': True}
+_____________________ TestJobsRoutes.test_get_nearby_jobs ______________________
+tests/integration/routes/test_jobs_routes.py:75: in test_get_nearby_jobs
+    assert isinstance(data, list)
+E   AssertionError: assert False
+E    +  where False = isinstance({'data': [{'address': '1377 Fell St, San Francisco, CA 94117', 'created_at': '2026-04-15T22:13:50.747515', 'distance_km': 0.0, 'distance_miles': 0.0, 'estimated_wait_minutes': 45, 'id': 1, 'is_priority': False, 'lat': 37.7749, 'line_type': 'dmv', 'lng': -122.4194, 'notes': 'Please help me renew my license', 'place_name': 'SF DMV Office', 'status': 'open', 'worker_payout_cents': 2500}], 'message': 'Success', 'success': True}, list)
+______________________ TestJobsRoutes.test_get_job_by_id _______________________
+tests/integration/routes/test_jobs_routes.py:92: in test_get_job_by_id
+    assert data["id"] == open_job.id
+           ^^^^^^^^^^
+E   KeyError: 'id'
+__________________ TestJobsRoutes.test_cancel_job_by_customer __________________
+tests/integration/routes/test_jobs_routes.py:131: in test_cancel_job_by_customer
+    assert data["status"] == JobStatus.CANCELLED
+           ^^^^^^^^^^^^^^
+E   KeyError: 'status'
+_____________________ TestRatingsRoutes.test_submit_rating _____________________
+tests/integration/routes/test_other_routes.py:121: in test_submit_rating
+    assert response.status_code == 200
+E   assert 400 == 200
+E    +  where 400 = <WrapperTestResponse streamed [400 BAD REQUEST]>.status_code
+________________ TestResponses.test_success_response_with_data _________________
+tests/unit/utils/test_responses.py:17: in test_success_response_with_data
+    assert response.get_json() == data
+E   AssertionError: assert {'data': {'id': 1, 'name': 'Test'}, 'message': 'Success', 'success': True} == {'id': 1, 'name': 'Test'}
+E     
+E     Left contains 3 more items:
+E     {'data': {'id': 1, 'name': 'Test'}, 'message': 'Success', 'success': True}
+E     Right contains 2 more items:
+E     {'id': 1, 'name': 'Test'}
+E     
+E     Full diff:
+E       {
+E     +     'data': {
+E     -     'id': 1,
+E     +         'id': 1,
+E     ? ++++
+E     -     'name': 'Test',
+E     +         'name': 'Test',
+E     ? ++++
+E     +     },
+E     +     'message': 'Success',
+E     +     'success': True,
+E       }
+__________ TestResponses.test_success_response_with_data_and_message ___________
+tests/unit/utils/test_responses.py:34: in test_success_response_with_data_and_message
+    assert json_data["count"] == 5
+           ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'count'
+__________________ TestResponses.test_error_response_default ___________________
+tests/unit/utils/test_responses.py:43: in test_error_response_default
+    assert "error" in json_data
+E   AssertionError: assert 'error' in {'message': 'Something went wrong', 'success': False}
+_______________ TestResponses.test_error_response_custom_status ________________
+tests/unit/utils/test_responses.py:52: in test_error_response_custom_status
+    assert json_data["error"] == "Not found"
+           ^^^^^^^^^^^^^^^^^^
+E   KeyError: 'error'
+_____________________ TestResponses.test_created_response ______________________
+tests/unit/utils/test_responses.py:66: in test_created_response
+    assert response.get_json() == data
+E   AssertionError: assert {'data': {'created': True, 'id': 1}, 'message': 'Created', 'success': True} == {'id': 1, 'created': True}
+E     
+E     Left contains 3 more items:
+E     {'data': {'created': True, 'id': 1}, 'message': 'Created', 'success': True}
+E     Right contains 2 more items:
+E     {'created': True, 'id': 1}
+E     
+E     Full diff:
+E       {
+E     +     'data': {
+E     -     'created': True,
+E     +         'created': True,
+E     ? ++++
+E     -     'id': 1,
+E     +         'id': 1,
+E     ? ++++
+E     +     },
+E     +     'message': 'Created',
+E     +     'success': True,
+E       }
+=============================== warnings summary ===============================
+../../../../opt/miniconda3/lib/python3.13/site-packages/_pytest/config/__init__.py:1474
+  /opt/miniconda3/lib/python3.13/site-packages/_pytest/config/__init__.py:1474: PytestConfigWarning: Unknown config option: env
+  
+    self._warn_or_fail_if_strict(f"Unknown config option: {key}\n")
+
+tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_get_me_success
+  /Users/mjoyner/lineskip/lineskip-backend/src/routes/auth.py:53: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    user = User.query.get(user_id)
+
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_job_by_id
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_job_not_found
+  /Users/mjoyner/lineskip/lineskip-backend/src/routes/jobs.py:81: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_accept_job_already_accepted
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_success
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_not_found
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_already_accepted
+tests/unit/services/test_job_service.py::TestJobService::test_accept_job_worker_without_profile
+  /Users/mjoyner/lineskip/lineskip-backend/src/services/job_service.py:65: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_by_customer
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_by_worker
+tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_unauthorized
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_by_customer
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_by_worker
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_not_found
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_job_unauthorized
+tests/unit/services/test_job_service.py::TestJobService::test_cancel_already_completed_job
+  /Users/mjoyner/lineskip/lineskip-backend/src/services/job_service.py:85: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_checkin_too_far
+  /Users/mjoyner/lineskip/lineskip-backend/src/services/tracking_service.py:13: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_location_update
+  /Users/mjoyner/lineskip/lineskip-backend/src/services/tracking_service.py:104: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_success
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_not_found
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_unauthorized
+tests/unit/services/test_job_service.py::TestJobService::test_mark_handoff_ready_wrong_status
+  /Users/mjoyner/lineskip/lineskip-backend/src/services/job_service.py:103: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_success
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_not_found
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_unauthorized
+tests/unit/services/test_job_service.py::TestJobService::test_confirm_complete_wrong_status
+  /Users/mjoyner/lineskip/lineskip-backend/src/services/job_service.py:119: LegacyAPIWarning: The Query.get() method is considered legacy as of the 1.x series of SQLAlchemy and becomes a legacy construct in 2.0. The method is now available as Session.get() (deprecated since: 2.0) (Background on SQLAlchemy 2.0 at: https://sqlalche.me/e/b8d9)
+    job = Job.query.get(job_id)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.2-final-0 _______________
+
+Name                                   Stmts   Miss   Cover   Missing
+---------------------------------------------------------------------
+src/__init__.py                            0      0 100.00%
+src/app.py                                39      4  89.74%   9, 48, 54-55
+src/config.py                             46      0 100.00%
+src/extensions.py                         10      0 100.00%
+src/models/__init__.py                     6      0 100.00%
+src/models/job.py                         59      1  98.31%   115
+src/models/job_update.py                  24      0 100.00%
+src/models/payment.py                     27      1  96.30%   48
+src/models/rating.py                      15      1  93.33%   31
+src/models/user.py                        28      0 100.00%
+src/models/worker_profile.py              17      0 100.00%
+src/routes/__init__.py                     0      0 100.00%
+src/routes/admin.py                       38     22  42.11%   15-27, 41-49, 56-69
+src/routes/auth.py                        38      5  86.84%   14, 35, 45-46, 55
+src/routes/jobs.py                       110     44  60.00%   20, 39-61, 97-108, 128-134, 140-155, 161-166
+src/routes/payments.py                    24     13  45.83%   12-15, 21-32
+src/routes/ratings.py                     42     24  42.86%   25-67
+src/routes/tracking.py                    68     29  57.35%   22, 29-33, 46, 50, 58-73, 79-80, 87-106
+src/routes/users.py                       30     17  43.33%   14-29, 35-38
+src/routes/worker.py                      47      4  91.49%   22, 29, 45, 49
+src/services/__init__.py                   0      0 100.00%
+src/services/auth_service.py              41      0 100.00%
+src/services/job_service.py               92      0 100.00%
+src/services/notification_service.py      33     12  63.64%   21-24, 30, 39, 48, 57, 66, 77-78, 87-88, 97
+src/services/payment_service.py           52     35  32.69%   23-38, 43-55, 64-72, 77-92, 96-108
+src/services/photo_service.py             13     13   0.00%   8-31
+src/services/pricing_service.py           68      3  95.59%   87, 97-98
+src/services/tracking_service.py          68     24  64.71%   15, 18, 21, 29-44, 50, 69-92, 96, 106, 108
+src/sockets/__init__.py                    0      0 100.00%
+src/sockets/events.py                     59     38  35.59%   12-24, 29, 35-38, 44-46, 52-57, 70-74, 79-84, 93, 98-101, 105-106, 110
+src/utils/__init__.py                      0      0 100.00%
+src/utils/decorators.py                   23     23   0.00%   1-33
+src/utils/geo.py                          13      0 100.00%
+src/utils/responses.py                    13      1  92.31%   14
+src/utils/validators.py                   15      0 100.00%
+---------------------------------------------------------------------
+TOTAL                                   1158    314  72.88%
+Coverage HTML written to dir htmlcov
+Coverage XML written to file coverage.xml
+FAIL Required test coverage of 90% not reached. Total coverage: 72.88%
+=========================== short test summary info ============================
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_customer_success - AssertionError: assert 'token' in {'data': {'token': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJmcmVzaCI6ZmFsc2UsImlhdCI6MTc3NjI5MTIyOSwianRpIjoiNjNjZjIyNDAtNzRmMi00MTY5LTlkZjAtYzFhMTk5MjNhNmU5IiwidHlwZSI6ImFjY2VzcyIsInN1YiI6IjEiLCJuYmYiOjE3NzYyOTEyMjksImNzcmYiOiI0YWEzYjZmZC0yNDNhLTRlYTktODdmZi1mOGE5Y2U1YjhiNDIiLCJleHAiOjE3NzYzNzc2Mjl9.wGh_b8opwt4IgQBL9K98L9UyLSZCy1BtXkWCxxQJn_E', 'user': {'created_at': '2026-04-15T22:13:49.326159', 'email': 'john@test.com', 'full_name': 'John Customer', 'id': 1, 'is_active': True, 'phone': '+15551234567', 'profile_photo_url': None, 'rating_avg': 0.0, 'rating_count': 0, 'role': 'customer'}}, 'message': 'Created', 'success': True}
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_worker_success - KeyError: 'user'
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_no_body - assert 415 == 400
+ +  where 415 = <WrapperTestResponse streamed [415 UNSUPPORTED MEDIA TYPE]>.status_code
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_success - assert 401 == 200
+ +  where 401 = <WrapperTestResponse streamed [401 UNAUTHORIZED]>.status_code
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_case_insensitive_email - assert 401 == 200
+ +  where 401 = <WrapperTestResponse streamed [401 UNAUTHORIZED]>.status_code
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_login_no_body - assert 415 == 400
+ +  where 415 = <WrapperTestResponse streamed [415 UNSUPPORTED MEDIA TYPE]>.status_code
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_get_me_success - KeyError: 'id'
+FAILED tests/integration/routes/test_auth_routes.py::TestAuthRoutes::test_register_and_login_flow - KeyError: 'token'
+FAILED tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_estimate_price - AssertionError: assert 'worker_payout_cents' in {'data': {'breakdown': [{'cents': 2500, 'label': 'Base rate (Dmv)'}, {'cents': 1000, 'label': 'Wait time (~45 min)'}, {'cents': 500, 'label': 'Travel distance'}, {'cents': 2000, 'label': 'Late night pricing'}], 'distance_bonus_cents': 500, 'is_priority': False, 'platform_fee_cents': 900, 'time_of_day_label': 'Late night', 'time_of_day_multiplier': 1.5, 'total_cents': 6900, 'worker_payout_cents': 6000}, 'message': 'Success', 'success': True}
+FAILED tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_nearby_jobs - AssertionError: assert False
+ +  where False = isinstance({'data': [{'address': '1377 Fell St, San Francisco, CA 94117', 'created_at': '2026-04-15T22:13:50.747515', 'distance_km': 0.0, 'distance_miles': 0.0, 'estimated_wait_minutes': 45, 'id': 1, 'is_priority': False, 'lat': 37.7749, 'line_type': 'dmv', 'lng': -122.4194, 'notes': 'Please help me renew my license', 'place_name': 'SF DMV Office', 'status': 'open', 'worker_payout_cents': 2500}], 'message': 'Success', 'success': True}, list)
+FAILED tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_get_job_by_id - KeyError: 'id'
+FAILED tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_cancel_job_by_customer - KeyError: 'status'
+FAILED tests/integration/routes/test_other_routes.py::TestRatingsRoutes::test_submit_rating - assert 400 == 200
+ +  where 400 = <WrapperTestResponse streamed [400 BAD REQUEST]>.status_code
+FAILED tests/unit/utils/test_responses.py::TestResponses::test_success_response_with_data - AssertionError: assert {'data': {'id': 1, 'name': 'Test'}, 'message': 'Success', 'success': True} == {'id': 1, 'name': 'Test'}
+  
+  Left contains 3 more items:
+  {'data': {'id': 1, 'name': 'Test'}, 'message': 'Success', 'success': True}
+  Right contains 2 more items:
+  {'id': 1, 'name': 'Test'}
+  
+  Full diff:
+    {
+  +     'data': {
+  -     'id': 1,
+  +         'id': 1,
+  ? ++++
+  -     'name': 'Test',
+  +         'name': 'Test',
+  ? ++++
+  +     },
+  +     'message': 'Success',
+  +     'success': True,
+    }
+FAILED tests/unit/utils/test_responses.py::TestResponses::test_success_response_with_data_and_message - KeyError: 'count'
+FAILED tests/unit/utils/test_responses.py::TestResponses::test_error_response_default - AssertionError: assert 'error' in {'message': 'Something went wrong', 'success': False}
+FAILED tests/unit/utils/test_responses.py::TestResponses::test_error_response_custom_status - KeyError: 'error'
+FAILED tests/unit/utils/test_responses.py::TestResponses::test_created_response - AssertionError: assert {'data': {'created': True, 'id': 1}, 'message': 'Created', 'success': True} == {'id': 1, 'created': True}
+  
+  Left contains 3 more items:
+  {'data': {'created': True, 'id': 1}, 'message': 'Created', 'success': True}
+  Right contains 2 more items:
+  {'created': True, 'id': 1}
+  
+  Full diff:
+    {
+  +     'data': {
+  -     'created': True,
+  +         'created': True,
+  ? ++++
+  -     'id': 1,
+  +         'id': 1,
+  ? ++++
+  +     },
+  +     'message': 'Created',
+  +     'success': True,
+    }
+ERROR tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_create_job_success
+ERROR tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_create_job_missing_required_fields
+ERROR tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_accept_job_success
+ERROR tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_mark_handoff_ready
+ERROR tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_confirm_complete
+ERROR tests/integration/routes/test_jobs_routes.py::TestJobsRoutes::test_job_lifecycle_flow
+ERROR tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_checkin_success
+ERROR tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_status_update
+ERROR tests/integration/routes/test_other_routes.py::TestTrackingRoutes::test_get_updates - TypeError: 'message' is an invalid keyword argument for JobUpdate
+ERROR tests/integration/routes/test_other_routes.py::TestPaymentsRoutes::test_get_payment_history - TypeError: 'amount_cents' is an invalid keyword argument for Payment
+ERROR tests/integration/routes/test_other_routes.py::TestPaymentsRoutes::test_add_tip
+=========== 18 failed, 178 passed, 27 warnings, 11 errors in 16.04s ============

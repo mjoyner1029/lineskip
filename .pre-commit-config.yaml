@@ -1,0 +1,68 @@
+repos:
+  # General fixes
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: debug-statements
+      - id: mixed-line-ending
+
+  # Python code formatting
+  - repo: https://github.com/psf/black
+    rev: 24.1.1
+    hooks:
+      - id: black
+        language_version: python3.11
+        files: ^lineskip-backend/
+        args: ['--config', 'lineskip-backend/pyproject.toml']
+
+  # Import sorting
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        files: ^lineskip-backend/
+        args: ['--settings-path', 'lineskip-backend/pyproject.toml']
+
+  # Linting
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.0.0
+    hooks:
+      - id: flake8
+        files: ^lineskip-backend/
+        args: ['--max-line-length=100', '--extend-ignore=E203,W503']
+
+  # Type checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.8.0
+    hooks:
+      - id: mypy
+        files: ^lineskip-backend/src/
+        additional_dependencies: [types-all]
+        args: ['--ignore-missing-imports']
+
+  # Security checks
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.6
+    hooks:
+      - id: bandit
+        files: ^lineskip-backend/src/
+        args: ['-ll', '-r']
+
+# Run tests before commit (optional - can be slow)
+# Uncomment to enable
+#  - repo: local
+#    hooks:
+#      - id: pytest
+#        name: pytest
+#        entry: bash -c 'cd lineskip-backend && pytest -x'
+#        language: system
+#        pass_filenames: false
+#        always_run: true
